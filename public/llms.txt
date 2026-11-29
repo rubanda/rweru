@@ -23,7 +23,12 @@ RWERU is the short public brand; RweruSynapse is the official company name. Bran
 
 ## Products
 
-- [Masata](https://masata.app): Masata by RWERU — a product of RweruSynapse
+- [Masata](https://masata.app): Masata by RWERU — church and ministry operations platform
+- [REPRA](https://tonacoach.netlify.app): REPRA by RWERU — gym coach and workout management SaaS
+- [Hesabu](https://hesaburw.netlify.app): Hesabu by RWERU — retail POS, inventory, and RRA EBM tax platform for Rwanda
+- [Razorbook](https://razorbook.netlify.app): Razorbook by RWERU — mobile-first barbershop cashbook and payroll CMS
+- [Hema](https://rweru.com/products#hema): Hema by RWERU — private household, budget, and family workspace (in preview)
+- [SoundRent](https://rweru.com/products#soundrent): SoundRent by RWERU — event sound and electronics rental operations (in preview)
 
 ## Optional
 

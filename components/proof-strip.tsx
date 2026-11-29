@@ -10,7 +10,7 @@ export function ProofStrip() {
   const upcomingEvents = communityEvents.filter((event) => event.status === "Upcoming").length;
 
   const stats = [
-    { value: `${useCases.length}`, label: "Live platforms & websites shipped" },
+    { value: `${useCases.length}`, label: "Platforms & websites built" },
     { value: `${upcomingEvents}`, label: "Community events on the calendar" },
     { value: `${learningPaths.length}`, label: "Learning paths for new builders" },
   ];

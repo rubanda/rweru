@@ -2,8 +2,19 @@ import Link from "next/link";
 import { useCases } from "@/lib/use-cases";
 import { UseCaseCard } from "@/components/use-case-card";
 
+const featuredSlugs = [
+  "gag-church",
+  "ibara",
+  "zmk",
+  "njc-rwanda",
+  "eza-hotel",
+  "jfountain-mission",
+];
+
 export function UseCasesShowcase() {
-  const featured = useCases.slice(0, 3);
+  const featured = featuredSlugs
+    .map((slug) => useCases.find((item) => item.slug === slug))
+    .filter((item): item is (typeof useCases)[number] => Boolean(item));
 
   return (
     <section className="site-container section-y">
@@ -19,7 +30,7 @@ export function UseCasesShowcase() {
           </p>
         </div>
         <Link href="/use-cases" className="btn-secondary shrink-0">
-          Browse our work
+          Browse all work
           <span aria-hidden>→</span>
         </Link>
       </div>

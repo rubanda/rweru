@@ -23,12 +23,15 @@ export function UseCaseCard({
   item: UseCase;
   priority?: boolean;
 }) {
+  const isExternal = item.href.startsWith("http");
+  const ctaLabel = item.ctaLabel ?? (isExternal ? "View site" : "Request demo");
+
   return (
     <article className="group flex h-full flex-col">
       <Link
         href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
         className="flex h-full flex-col rounded-[1.75rem] outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay"
       >
         <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-oat ring-1 ring-slate/10">
@@ -58,7 +61,7 @@ export function UseCaseCard({
 
         <div className="mt-auto flex items-center gap-2 pt-6">
           <span className="flex-1 rounded-full bg-ivory-dark px-5 py-2.5 text-center text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-slate transition-colors group-hover:bg-oat">
-            View site
+            {ctaLabel}
           </span>
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ivory-dark text-slate transition-colors group-hover:bg-oat">
             <ArrowIcon />

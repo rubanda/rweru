@@ -83,7 +83,7 @@ export const brandFaq = [
   {
     question: "What does RweruSynapse build?",
     answer:
-      "RweruSynapse builds RWERU Products (starting with Masata), delivers custom software and platforms for clients through RWERU Studio, conducts applied research and AI experiments through RWERU Labs, and runs RWERU Community for African developers, founders, students, and creators.",
+      "RweruSynapse builds RWERU Products (including Masata, REPRA, Hesabu, Razorbook, Hema, and SoundRent), delivers custom software and platforms for clients through RWERU Studio, conducts applied research and AI experiments through RWERU Labs, and runs RWERU Community for African developers, founders, students, and creators.",
   },
   {
     question: "Is Masata part of RWERU?",

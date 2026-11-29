@@ -10,6 +10,11 @@ const columns = [
     links: [
       { href: "/products", label: "RWERU Products" },
       { href: "/products#masata", label: "Masata" },
+      { href: "/products#repra", label: "REPRA" },
+      { href: "/products#hesabu", label: "Hesabu" },
+      { href: "/products#razorbook", label: "Razorbook" },
+      { href: "/products#hema", label: "Hema" },
+      { href: "/products#soundrent", label: "SoundRent" },
     ],
   },
   {

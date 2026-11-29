@@ -7,12 +7,12 @@ import { BreadcrumbJsonLd } from "@/components/structured-data";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Client work delivered by RWERU Studio — Ibara, ZMK Group, New Jerusalem Church, Eza Hotel, and more, plus Masata in production.",
+    "Client work and SaaS platforms built by RweruSynapse — Masata, REPRA, Hesabu, Razorbook, GAG Church Rwanda, Hema, SoundRent, Ibara, ZMK Group, New Jerusalem Church, Eza Hotel, and more.",
   alternates: { canonical: "/use-cases" },
   openGraph: {
     title: "Work | RweruSynapse",
     description:
-      "Client work delivered by RWERU Studio — Ibara, ZMK Group, New Jerusalem Church, Eza Hotel, and more, plus Masata in production.",
+      "Client work and SaaS platforms built by RweruSynapse — Masata, REPRA, Hesabu, Razorbook, GAG Church Rwanda, Hema, SoundRent, Ibara, ZMK Group, New Jerusalem Church, Eza Hotel, and more.",
     url: "/use-cases",
   },
 };

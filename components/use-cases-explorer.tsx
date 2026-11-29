@@ -154,8 +154,9 @@ export function UseCasesExplorer() {
             Get inspired by what we build
           </h1>
           <p className="mt-6 max-w-[46ch] font-sans text-base leading-relaxed text-slate-medium md:text-lg">
-            Browse practical websites and applications across churches, hospitality,
-            marketplaces, non-profits, and platforms — shipped for Rwanda, Uganda, and Europe.
+            Browse practical websites and applications across churches, fitness, retail,
+            grooming, hospitality, event rentals, marketplaces, and non-profits — shipped for
+            Rwanda, Uganda, and Europe.
           </p>
         </div>
       </section>
@@ -274,36 +275,39 @@ export function UseCasesExplorer() {
                 </div>
 
                 <ul>
-                  {filtered.map((item) => (
-                    <li key={item.slug} className="border-b border-slate/10">
-                      <Link
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group grid gap-3 py-6 transition-colors lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,0.7fr))] lg:items-start lg:gap-4"
-                      >
-                        <h3 className="font-serif text-xl leading-snug text-slate group-hover:text-clay md:text-2xl">
-                          {item.title}
-                        </h3>
-                        <span className="text-sm text-slate-medium">
-                          <span className="text-meta mr-2 lg:hidden">Author</span>
-                          {item.author}
-                        </span>
-                        <span className="text-sm text-slate-medium">
-                          <span className="text-meta mr-2 lg:hidden">Category</span>
-                          {item.category}
-                        </span>
-                        <span className="text-sm text-slate-medium">
-                          <span className="text-meta mr-2 lg:hidden">Product</span>
-                          {item.product}
-                        </span>
-                        <span className="text-sm text-slate-medium">
-                          <span className="text-meta mr-2 lg:hidden">Features</span>
-                          {item.features.join(", ")}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
+                  {filtered.map((item) => {
+                    const isExternal = item.href.startsWith("http");
+                    return (
+                      <li key={item.slug} className="border-b border-slate/10">
+                        <Link
+                          href={item.href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          className="group grid gap-3 py-6 transition-colors lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,0.7fr))] lg:items-start lg:gap-4"
+                        >
+                          <h3 className="font-serif text-xl leading-snug text-slate group-hover:text-clay md:text-2xl">
+                            {item.title}
+                          </h3>
+                          <span className="text-sm text-slate-medium">
+                            <span className="text-meta mr-2 lg:hidden">Author</span>
+                            {item.author}
+                          </span>
+                          <span className="text-sm text-slate-medium">
+                            <span className="text-meta mr-2 lg:hidden">Category</span>
+                            {item.category}
+                          </span>
+                          <span className="text-sm text-slate-medium">
+                            <span className="text-meta mr-2 lg:hidden">Product</span>
+                            {item.product}
+                          </span>
+                          <span className="text-sm text-slate-medium">
+                            <span className="text-meta mr-2 lg:hidden">Features</span>
+                            {item.features.join(", ")}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}

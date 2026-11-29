@@ -5,6 +5,7 @@ export type UseCase = {
   challenge: string;
   outcome: string;
   href: string;
+  ctaLabel?: string;
   image: string;
   author: string;
   category: string;
@@ -19,11 +20,11 @@ export const useCases: UseCase[] = [
     slug: "masata",
     title: "Masata — church and ministry operations platform",
     description:
-      "A multi-tenant application that helps churches manage members, content, events, and connected websites from one place. Powers New Jerusalem Church sites across Rwanda and Luxembourg.",
+      "A multi-tenant application that helps churches manage members, content, events, and connected websites from one place. Powers New Jerusalem Church sites across Rwanda and Luxembourg alongside GAG Church Rwanda.",
     challenge:
       "Multiple church branches across two countries were running on disconnected tools for members, content, and events — with no shared system between them.",
     outcome:
-      "One multi-tenant platform now runs New Jerusalem Church's Rwanda and Luxembourg sites side by side, with a single codebase we maintain and extend for every new branch.",
+      "One multi-tenant platform now runs New Jerusalem Church's Rwanda and Luxembourg sites and GAG Church Rwanda side by side, with a single codebase we maintain and extend for every new branch.",
     href: "https://masata.app",
     image: "/work/masata.jpg",
     author: "RweruSynapse",
@@ -31,6 +32,111 @@ export const useCases: UseCase[] = [
     product: "Masata",
     features: ["SaaS", "Multi-tenant", "Operations"],
     location: "Africa & Europe",
+  },
+  {
+    slug: "repra",
+    title: "REPRA — gym coach and workout management",
+    description:
+      "Multi-tenant SaaS for personal trainers and gym coaches — client rosters, workout programming, member workout tracking, compliance reminders, exercise library, and monthly renewals.",
+    challenge:
+      "Independent trainers and gyms were managing client workout plans, check-ins, and monthly renewals across scattered spreadsheets and chat threads.",
+    outcome:
+      "A unified multi-tenant workspace where coaches program workouts, monitor member compliance, and track on-time monthly renewals.",
+    href: "https://tonacoach.netlify.app",
+    image: "/work/repra.jpg",
+    author: "RweruSynapse",
+    category: "Fitness",
+    product: "REPRA",
+    features: ["SaaS", "Multi-tenant", "Coaching"],
+    location: "Rwanda",
+  },
+  {
+    slug: "hesabu",
+    title: "Hesabu — retail POS, stock & EBM tax",
+    description:
+      "Multi-tenant shop and market operations platform built for Rwanda — point of sale, inventory, customer credits, expenses, multi-branch shifts, RRA EBM tax receipts, and daily closing.",
+    challenge:
+      "Growing shops and markets struggled to reconcile daily sales, customer credits, multi-branch stock transfers, and RRA EBM tax obligations in one place.",
+    outcome:
+      "A complete shop operations platform with fast POS checkout, live stock visibility, credit tracking, RRA EBM receipt workflows, and daily closing.",
+    href: "https://hesaburw.netlify.app",
+    image: "/work/hesabu.jpg",
+    author: "RweruSynapse",
+    category: "Retail",
+    product: "Hesabu",
+    features: ["SaaS", "POS", "EBM Tax"],
+    location: "Rwanda",
+  },
+  {
+    slug: "razorbook",
+    title: "Razorbook — barbershop cashbook & payroll",
+    description:
+      "Fast, mobile-first barbershop management CMS for recording quick daily sales, tracking cash flow and supplies, and managing staff payroll across multi-tenant salons.",
+    challenge:
+      "Barbershop owners relied on paper notebooks to track daily cuts, shop expenses, and barber commissions, making end-of-day cash reconciliation error-prone.",
+    outcome:
+      "A fast, mobile-first multi-tenant cashbook that lets owners log a cut in seconds and see real-time net cash and staff payouts.",
+    href: "https://razorbook.netlify.app",
+    image: "/work/razorbook.jpg",
+    author: "RweruSynapse",
+    category: "Operations",
+    product: "Razorbook",
+    features: ["SaaS", "Cashbook", "Payroll"],
+    location: "Rwanda",
+  },
+  {
+    slug: "gag-church",
+    title: "GAG Church Rwanda — EPADER Gatsata",
+    description:
+      "Official website for Gatsata Assemblies of God in Kigali — live service streams, sermons, ministries, giving, and events, powered by Masata.",
+    challenge:
+      "The congregation needed a modern digital home that connected live YouTube streams, sermons, ministries, and member access without manual developer updates.",
+    outcome:
+      "A Masata-powered church website where live streams, sermons, events, and the member portal stay synced automatically.",
+    href: "https://gagchurch.netlify.app",
+    image: "/work/gagchurch.jpg",
+    author: "RweruSynapse",
+    category: "Church",
+    product: "Website",
+    features: ["Content", "Events", "Masata"],
+    location: "Kigali, Rwanda",
+    poweredBy: "Masata",
+  },
+  {
+    slug: "hema",
+    title: "Hema — household, budget & family hub",
+    description:
+      "All-in-one private home management platform for tracking household budgets, bills, shopping catalogs, family calendars, and shared memories.",
+    challenge:
+      "Households had no single private space to keep monthly budgets, recurring bills, shopping lists, and family milestones organized together.",
+    outcome:
+      "A calm, mobile-friendly household workspace that brings family finances, bills, shopping, and memories under one roof.",
+    href: "/contact",
+    ctaLabel: "Request demo",
+    image: "/work/hema.jpg",
+    author: "RweruSynapse",
+    category: "Lifestyle",
+    product: "Hema",
+    features: ["SaaS", "Budget", "Household"],
+    location: "In preview",
+  },
+  {
+    slug: "soundrent",
+    title: "SoundRent — event sound & gear rental",
+    description:
+      "Event audio and electronics rental operations platform — serialized and bulk gear inventory, quotes, dispatch and returns, maintenance logs, and MTN MoMo / RWF payments.",
+    challenge:
+      "Sound and lighting rental teams needed reliable tracking for high-value speakers, mixers, LED screens, and event returns to prevent missing gear and double-bookings.",
+    outcome:
+      "An end-to-end rental workflow covering quotes, dispatch checklists, equipment maintenance, and MTN MoMo / RWF payment tracking.",
+    href: "/contact",
+    ctaLabel: "Request demo",
+    image: "/work/soundrent.jpg",
+    author: "RweruSynapse",
+    category: "Operations",
+    product: "SoundRent",
+    features: ["SaaS", "Inventory", "Events"],
+    location: "In preview",
   },
   {
     slug: "ibara",
