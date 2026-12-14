@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { HolidayToggle } from "@/components/holiday-toggle";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -95,6 +96,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-3">
+            <HolidayToggle />
             <ThemeToggle />
             <div className="hidden sm:block">
               <Link href="/contact" className="btn-primary whitespace-nowrap">

@@ -595,6 +595,64 @@
   }
 }
 
+/* Holiday snowfall — Dec 1 through Jan 6 */
+.holiday-atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.holiday-flake {
+  position: absolute;
+  top: -2rem;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  color: color-mix(in oklab, var(--ink) 55%, transparent);
+  opacity: var(--flake-opacity);
+  animation: holiday-fall var(--flake-duration) linear var(--flake-delay) infinite;
+  will-change: transform;
+}
+
+:root[data-theme="dark"] .holiday-flake {
+  color: color-mix(in oklab, var(--ink) 70%, transparent);
+}
+
+.holiday-flake-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.holiday-flake-dot {
+  display: block;
+  width: 45%;
+  height: 45%;
+  margin: 27.5% auto;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.holiday-flake-crystal {
+  display: block;
+  width: 55%;
+  height: 55%;
+  margin: 22.5% auto;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+@keyframes holiday-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift), 110vh, 0) rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-up,
@@ -606,8 +664,13 @@
   .ai-row.is-done,
   .ai-line,
   .ai-summary,
-  .ai-lang-swap {
+  .ai-lang-swap,
+  .holiday-flake {
     animation: none;
+  }
+
+  .holiday-atmosphere {
+    display: none;
   }
 
   .build-workflow-step {

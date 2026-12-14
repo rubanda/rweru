@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { BuildWorkflow } from "@/components/build-workflow";
+import { isHolidaySeason } from "@/lib/holiday";
 import { contactHref } from "@/lib/playground";
 
 export function Hero() {
+  const holiday = isHolidaySeason();
   return (
     <section className="site-container section-y">
       <p className="fade-up text-meta mb-6">
-        {brand.short} — Building technology for Africa&apos;s future
+        {holiday
+          ? `${brand.short} — Season’s greetings from Kigali`
+          : `${brand.short} — Building technology for Africa's future`}
       </p>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="fade-up lg:col-span-7">
