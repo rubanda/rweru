@@ -29,7 +29,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
-      className="flex size-10 shrink-0 items-center justify-center rounded-lg text-slate hover:bg-slate/5"
+      className="flex size-9 shrink-0 items-center justify-center rounded-lg text-slate hover:bg-slate/5 sm:size-10"
     >
       {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>

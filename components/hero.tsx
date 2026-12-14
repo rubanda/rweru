@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { brand } from "@/lib/brand";
 import { BuildWorkflow } from "@/components/build-workflow";
+import { HeroMeta } from "@/components/hero-meta";
 import { contactHref } from "@/lib/playground";
 
 export function Hero() {
   return (
     <section className="site-container section-y">
-      <p className="fade-up text-meta mb-6">
-        {brand.short} — Building technology for Africa&apos;s future
-      </p>
+      <HeroMeta />
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="fade-up lg:col-span-7">
           <h1 className="text-display-xl font-sans font-bold text-slate">

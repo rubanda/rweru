@@ -5,6 +5,7 @@ import {
   Source_Serif_4,
   JetBrains_Mono,
 } from "next/font/google";
+import { HolidayAtmosphere } from "@/components/holiday-atmosphere";
 import {
   OrganizationJsonLd,
   WebSiteJsonLd,
@@ -132,6 +133,7 @@ export default function RootLayout({
         />
         <OrganizationJsonLd />
         <WebSiteJsonLd />
+        <HolidayAtmosphere />
         {children}
         {plausibleDomain ? (
           <Script
