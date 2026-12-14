@@ -95,7 +95,7 @@ export function Header() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <HolidayToggle />
             <ThemeToggle />
             <div className="hidden sm:block">
@@ -109,7 +109,7 @@ export function Header() {
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
-              className="flex size-10 items-center justify-center rounded-lg text-slate transition-colors hover:bg-slate/5 xl:hidden"
+              className="flex size-9 items-center justify-center rounded-lg text-slate transition-colors hover:bg-slate/5 sm:size-10 xl:hidden"
               onClick={() => setIsMenuOpen((open) => !open)}
             >
               <span className="sr-only">Menu</span>

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isHolidaySeason } from "../lib/holiday.ts";
+import {
+  isHolidaySeason,
+  readHolidaySnowPreference,
+  writeHolidaySnowPreference,
+} from "../lib/holiday.ts";
 
 describe("isHolidaySeason", () => {
   it("includes all of December", () => {
@@ -19,5 +23,49 @@ describe("isHolidaySeason", () => {
     assert.equal(isHolidaySeason(new Date(2026, 10, 30)), false);
     assert.equal(isHolidaySeason(new Date(2026, 5, 15)), false);
     assert.equal(isHolidaySeason(new Date(2026, 1, 14)), false);
+  });
+});
+
+describe("holiday snow preference", () => {
+  it("keeps pause choice in session memory without localStorage", () => {
+    const previousStorage = globalThis.localStorage;
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem() {
+          throw new Error("storage blocked");
+        },
+        setItem() {
+          throw new Error("storage blocked");
+        },
+      },
+    });
+    const previousWindow = globalThis.window;
+    globalThis.window = {
+      dispatchEvent() {
+        return true;
+      },
+    };
+
+    try {
+      writeHolidaySnowPreference("off");
+      assert.equal(readHolidaySnowPreference(), "off");
+      writeHolidaySnowPreference("on");
+      assert.equal(readHolidaySnowPreference(), "on");
+    } finally {
+      if (previousStorage === undefined) {
+        delete globalThis.localStorage;
+      } else {
+        Object.defineProperty(globalThis, "localStorage", {
+          configurable: true,
+          value: previousStorage,
+        });
+      }
+      if (previousWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = previousWindow;
+      }
+    }
   });
 });

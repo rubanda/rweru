@@ -5,21 +5,25 @@ import { Snowflake } from "lucide-react";
 import {
   HOLIDAY_EVENT,
   isHolidaySeason,
+  prefersReducedMotion,
   readHolidaySnowPreference,
+  subscribeReducedMotion,
   writeHolidaySnowPreference,
 } from "@/lib/holiday";
 
 function subscribe(callback: () => void) {
   window.addEventListener(HOLIDAY_EVENT, callback);
   window.addEventListener("storage", callback);
+  const unsubscribeMotion = subscribeReducedMotion(callback);
   return () => {
     window.removeEventListener(HOLIDAY_EVENT, callback);
     window.removeEventListener("storage", callback);
+    unsubscribeMotion();
   };
 }
 
 function seasonSnapshot() {
-  return isHolidaySeason();
+  return isHolidaySeason() && !prefersReducedMotion();
 }
 
 function snowOnSnapshot() {
@@ -27,10 +31,14 @@ function snowOnSnapshot() {
 }
 
 export function HolidayToggle() {
-  const inSeason = useSyncExternalStore(subscribe, seasonSnapshot, () => false);
+  const showControl = useSyncExternalStore(
+    subscribe,
+    seasonSnapshot,
+    () => false,
+  );
   const snowOn = useSyncExternalStore(subscribe, snowOnSnapshot, () => true);
 
-  if (!inSeason) return null;
+  if (!showControl) return null;
 
   return (
     <button
@@ -39,7 +47,7 @@ export function HolidayToggle() {
       aria-pressed={snowOn}
       aria-label={snowOn ? "Turn off holiday snow" : "Turn on holiday snow"}
       title={snowOn ? "Pause holiday snow" : "Show holiday snow"}
-      className="flex size-10 shrink-0 items-center justify-center rounded-lg text-slate hover:bg-slate/5"
+      className="flex size-9 shrink-0 items-center justify-center rounded-lg text-slate hover:bg-slate/5 sm:size-10"
     >
       <Snowflake
         size={18}

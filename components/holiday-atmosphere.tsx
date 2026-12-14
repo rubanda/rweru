@@ -5,7 +5,9 @@ import {
   HOLIDAY_EVENT,
   HOLIDAY_STORAGE_KEY,
   isHolidaySeason,
+  prefersReducedMotion,
   readHolidaySnowPreference,
+  subscribeReducedMotion,
 } from "@/lib/holiday";
 
 const FLAKE_COUNT = 36;
@@ -24,14 +26,20 @@ const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
 function subscribe(callback: () => void) {
   window.addEventListener(HOLIDAY_EVENT, callback);
   window.addEventListener("storage", callback);
+  const unsubscribeMotion = subscribeReducedMotion(callback);
   return () => {
     window.removeEventListener(HOLIDAY_EVENT, callback);
     window.removeEventListener("storage", callback);
+    unsubscribeMotion();
   };
 }
 
 function snowEnabledSnapshot() {
-  return isHolidaySeason() && readHolidaySnowPreference() === "on";
+  return (
+    isHolidaySeason() &&
+    !prefersReducedMotion() &&
+    readHolidaySnowPreference() === "on"
+  );
 }
 
 function serverSnapshot() {
@@ -103,7 +111,7 @@ export function HolidayAtmosphere() {
 
   return (
     <div
-      className="holiday-atmosphere"
+      className="holiday-atmosphere no-print print:hidden"
       aria-hidden
       data-holiday={HOLIDAY_STORAGE_KEY}
     >

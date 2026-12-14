@@ -5,6 +5,9 @@ export const HOLIDAY_EVENT = "rweru-holiday-snow";
 
 export type HolidaySnowPreference = "on" | "off";
 
+/** Keeps the pause choice for this visit when localStorage is unavailable. */
+let sessionPreference: HolidaySnowPreference | null = null;
+
 export function isHolidaySeason(date: Date = new Date()): boolean {
   const month = date.getMonth(); // 0-indexed
   const day = date.getDate();
@@ -14,20 +17,35 @@ export function isHolidaySeason(date: Date = new Date()): boolean {
 }
 
 export function readHolidaySnowPreference(): HolidaySnowPreference {
+  if (sessionPreference) return sessionPreference;
   try {
     const saved = localStorage.getItem(HOLIDAY_STORAGE_KEY);
-    if (saved === "off" || saved === "on") return saved;
+    if (saved === "off" || saved === "on") {
+      sessionPreference = saved;
+      return saved;
+    }
   } catch {
-    /* Preference stays in memory for this visit. */
+    /* Fall through to the seasonal default. */
   }
   return "on";
 }
 
 export function writeHolidaySnowPreference(value: HolidaySnowPreference) {
+  sessionPreference = value;
   try {
     localStorage.setItem(HOLIDAY_STORAGE_KEY, value);
   } catch {
-    /* Preference still applies for this visit. */
+    /* Session preference still applies for this visit. */
   }
   window.dispatchEvent(new Event(HOLIDAY_EVENT));
+}
+
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export function subscribeReducedMotion(callback: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
 }
