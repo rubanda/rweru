@@ -17,7 +17,6 @@ export function isHolidaySeason(date: Date = new Date()): boolean {
 }
 
 export function readHolidaySnowPreference(): HolidaySnowPreference {
-  if (sessionPreference) return sessionPreference;
   try {
     const saved = localStorage.getItem(HOLIDAY_STORAGE_KEY);
     if (saved === "off" || saved === "on") {
@@ -25,9 +24,9 @@ export function readHolidaySnowPreference(): HolidaySnowPreference {
       return saved;
     }
   } catch {
-    /* Fall through to the seasonal default. */
+    if (sessionPreference) return sessionPreference;
   }
-  return "on";
+  return sessionPreference ?? "on";
 }
 
 export function writeHolidaySnowPreference(value: HolidaySnowPreference) {

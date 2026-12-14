@@ -68,4 +68,47 @@ describe("holiday snow preference", () => {
       }
     }
   });
+
+  it("prefers localStorage so cross-tab updates win over session cache", () => {
+    const store = new Map();
+    const previousStorage = globalThis.localStorage;
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem(key) {
+          return store.has(key) ? store.get(key) : null;
+        },
+        setItem(key, value) {
+          store.set(key, String(value));
+        },
+      },
+    });
+    const previousWindow = globalThis.window;
+    globalThis.window = {
+      dispatchEvent() {
+        return true;
+      },
+    };
+
+    try {
+      writeHolidaySnowPreference("off");
+      assert.equal(readHolidaySnowPreference(), "off");
+      store.set("rweru-holiday-snow", "on");
+      assert.equal(readHolidaySnowPreference(), "on");
+    } finally {
+      if (previousStorage === undefined) {
+        delete globalThis.localStorage;
+      } else {
+        Object.defineProperty(globalThis, "localStorage", {
+          configurable: true,
+          value: previousStorage,
+        });
+      }
+      if (previousWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = previousWindow;
+      }
+    }
+  });
 });
