@@ -11,12 +11,12 @@ import {
 const FLAKE_COUNT = 36;
 
 const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
-  const size = 0.35 + ((index * 17) % 10) / 20;
+  const size = 0.55 + ((index * 17) % 12) / 14;
   const left = ((index * 37) % 100) + (index % 3) * 0.4;
   const delay = ((index * 13) % 20) / 2;
-  const duration = 12 + ((index * 7) % 14);
-  const drift = ((index % 5) - 2) * 18;
-  const opacity = 0.25 + ((index * 11) % 40) / 100;
+  const duration = 11 + ((index * 7) % 12);
+  const drift = ((index % 5) - 2) * 22;
+  const opacity = 0.42 + ((index * 11) % 45) / 100;
   const kind = index % 5;
   return { size, left, delay, duration, drift, opacity, kind };
 });

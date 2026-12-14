@@ -609,14 +609,14 @@
   top: -2rem;
   width: var(--flake-size);
   height: var(--flake-size);
-  color: color-mix(in oklab, var(--ink) 55%, transparent);
+  color: color-mix(in oklab, var(--ink) 72%, transparent);
   opacity: var(--flake-opacity);
   animation: holiday-fall var(--flake-duration) linear var(--flake-delay) infinite;
   will-change: transform;
 }
 
 :root[data-theme="dark"] .holiday-flake {
-  color: color-mix(in oklab, var(--ink) 70%, transparent);
+  color: color-mix(in oklab, var(--ink) 88%, transparent);
 }
 
 .holiday-flake-svg {
